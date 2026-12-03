@@ -19,4 +19,7 @@ spec:
             - containerPort: 8080
           env:
             - name: API_BASE_URL
-              value: https://<backend-host>
+              valueFrom:
+                configMapKeyRef:
+                  name: frontend-config
+                  key: API_BASE_URL
